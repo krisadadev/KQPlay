@@ -63,3 +63,6 @@ svg.i { width: 1.25em; height: 1.25em; fill: currentColor; flex: none; }
 .dot.on { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+.credit { text-align: center; color: var(--muted); font-size: .8rem; padding: 1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom)); }
+.credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

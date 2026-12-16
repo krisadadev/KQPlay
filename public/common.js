@@ -85,3 +85,14 @@ export function connect({ role, onState, onMessage, onStatus }) {
   open();
   return api;
 }
+
+// Footer credit (centered at the bottom of every page). Edit CREDIT to put your own name/link here.
+const CREDIT = { text: 'Made with \u2665 for road trips', name: 'CarQueue', href: '' };
+export function credit() {
+  const f = document.createElement('footer');
+  f.className = 'credit';
+  const label = CREDIT.href ? `<a href="${esc(CREDIT.href)}" target="_blank" rel="noopener">${esc(CREDIT.name)}</a>` : esc(CREDIT.name);
+  f.innerHTML = `${label} \u00b7 ${esc(CREDIT.text)}`;
+  (document.querySelector('.wrap') || document.body).append(f);
+}
+credit();

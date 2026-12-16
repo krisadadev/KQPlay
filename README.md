@@ -5,6 +5,20 @@
 
 > ชื่อโปรเจ็ค (โค้ด): **CarQueue** · English summary is at the bottom.
 
+## ภาพตัวอย่าง
+
+**หน้าเครื่องเล่น (Host)** แสดงวิดีโอ QR Code สำหรับสแกน และคิวเพลง
+
+![หน้าเครื่องเล่น](docs/screenshot-host.jpg)
+
+**หน้าผู้ขอเพลง (มือถือ)** ค้นหาเพลง กดเพิ่มเข้าคิว และดูคิวถัดไป
+
+<p>
+  <img src="docs/screenshot-search.jpg" alt="หน้าค้นหาเพลงบนมือถือ" width="260">
+  &nbsp;&nbsp;
+  <img src="docs/screenshot-queue.jpg" alt="หน้าคิวเพลงบนมือถือ" width="260">
+</p>
+
 ## ฟีเจอร์
 
 - 📱 **สแกน QR Code เพื่อขอเพลง** ไม่ต้องติดตั้งแอป ไม่ต้องสมัครสมาชิก

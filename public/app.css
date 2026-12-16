@@ -66,3 +66,4 @@ svg.i { width: 1.25em; height: 1.25em; fill: currentColor; flex: none; }
 
 .credit { text-align: center; color: var(--muted); font-size: .8rem; padding: 1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom)); }
 .credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.credit strong { color: var(--text); font-weight: 700; letter-spacing: .02em; }

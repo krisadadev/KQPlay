@@ -97,7 +97,7 @@ export function credit() {
   const f = document.createElement('footer');
   f.className = 'credit';
   f.innerHTML =
-    `© ${CREDIT.year} <a href="${CREDIT.ownerUrl}" target="_blank" rel="noopener noreferrer">${CREDIT.owner}</a> · ` +
+    `<strong>KQPlay</strong> · © ${CREDIT.year} <a href="${CREDIT.ownerUrl}" target="_blank" rel="noopener noreferrer">${CREDIT.owner}</a> · ` +
     `<a href="${CREDIT.licenseUrl}" target="_blank" rel="noopener noreferrer">MIT License</a>`;
   (document.querySelector('.wrap') || document.body).append(f);
 }

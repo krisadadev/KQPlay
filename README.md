@@ -30,7 +30,7 @@ Everyone else scans the QR code on its screen and **requests songs from their ow
 Requires [Node.js](https://nodejs.org) 18 or newer.
 
 ```bash
-git clone https://github.com/<your-username>/carqueue.git
+git clone https://github.com/krisadadev/carqueue.git
 cd carqueue
 npm install
 npm start

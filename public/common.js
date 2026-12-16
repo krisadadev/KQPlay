@@ -86,13 +86,19 @@ export function connect({ role, onState, onMessage, onStatus }) {
   return api;
 }
 
-// Footer credit (centered at the bottom of every page). Edit CREDIT to put your own name/link here.
-const CREDIT = { text: 'Made with \u2665 for road trips', name: 'CarQueue', href: '' };
+// Footer credit (centered at the bottom of every page).
+const CREDIT = {
+  owner: 'krisadadev',
+  ownerUrl: 'https://github.com/krisadadev',
+  year: 2026,
+  licenseUrl: 'https://github.com/krisadadev/carqueue/blob/main/LICENSE',
+};
 export function credit() {
   const f = document.createElement('footer');
   f.className = 'credit';
-  const label = CREDIT.href ? `<a href="${esc(CREDIT.href)}" target="_blank" rel="noopener">${esc(CREDIT.name)}</a>` : esc(CREDIT.name);
-  f.innerHTML = `${label} \u00b7 ${esc(CREDIT.text)}`;
+  f.innerHTML =
+    `© ${CREDIT.year} <a href="${CREDIT.ownerUrl}" target="_blank" rel="noopener noreferrer">${CREDIT.owner}</a> · ` +
+    `<a href="${CREDIT.licenseUrl}" target="_blank" rel="noopener noreferrer">MIT License</a>`;
   (document.querySelector('.wrap') || document.body).append(f);
 }
 credit();

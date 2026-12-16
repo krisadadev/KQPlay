@@ -91,7 +91,7 @@ const CREDIT = {
   owner: 'krisadadev',
   ownerUrl: 'https://github.com/krisadadev',
   year: 2026,
-  licenseUrl: 'https://github.com/krisadadev/carqueue/blob/main/LICENSE',
+  licenseUrl: 'https://github.com/krisadadev/KQPlay/blob/main/LICENSE',
 };
 export function credit() {
   const f = document.createElement('footer');

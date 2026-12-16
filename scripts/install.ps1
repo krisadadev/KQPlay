@@ -1,4 +1,4 @@
-# CarQueue installer (Windows). Installs Node.js if missing, installs dependencies, creates shortcuts.
+# KQPlay installer (Windows). Installs Node.js if missing, installs dependencies, creates shortcuts.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
@@ -12,7 +12,7 @@ function Node-Ok {
   return ([int](((& node -v) -replace '^v', '') -split '\.')[0]) -ge 18
 }
 
-Write-Host "`n== CarQueue installer ==`n" -ForegroundColor Magenta
+Write-Host "`n== KQPlay installer ==`n" -ForegroundColor Magenta
 
 if (-not (Node-Ok)) {
   Write-Host 'Node.js 18+ not found. Installing Node.js LTS with winget...' -ForegroundColor Yellow
@@ -36,13 +36,14 @@ $targets = @(
   (Join-Path ([Environment]::GetFolderPath('Programs')) '')
 )
 foreach ($dir in $targets) {
-  $lnk = $shell.CreateShortcut((Join-Path $dir 'CarQueue.lnk'))
+  Remove-Item (Join-Path $dir 'CarQueue.lnk') -Force -ErrorAction SilentlyContinue   # old name before the rename
+  $lnk = $shell.CreateShortcut((Join-Path $dir 'KQPlay.lnk'))
   $lnk.TargetPath = Join-Path $root 'start.cmd'
   $lnk.WorkingDirectory = $root
   $lnk.IconLocation = "$env:SystemRoot\System32\shell32.dll,168"
-  $lnk.Description = 'Start CarQueue'
+  $lnk.Description = 'Start KQPlay'
   $lnk.Save()
 }
 
-Write-Host "`nInstalled! Double-click the 'CarQueue' shortcut on your Desktop to start." -ForegroundColor Green
+Write-Host "`nInstalled! Double-click the 'KQPlay' shortcut on your Desktop to start." -ForegroundColor Green
 Write-Host 'To remove everything later, run uninstall.cmd.' -ForegroundColor DarkGray

@@ -342,7 +342,7 @@ wss.on('connection', (ws) => {
 setInterval(() => { for (const c of wss.clients) if (c.readyState === 1) c.ping(); }, 25_000);
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`\n  🎵 CarQueue is running\n`);
+  console.log(`\n  🎵 KQPlay is running\n`);
   console.log(`  Host (player):  http://localhost:${PORT}`);
   console.log(`  Guests join:    ${joinUrl()}`);
   console.log(`  Remote host:    http://${lanIp()}:${PORT}/?key=${HOST_KEY}\n`);

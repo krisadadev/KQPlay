@@ -3,7 +3,7 @@
 ระบบจัดคิวเพลง YouTube สำหรับเปิดเพลงร่วมกัน เหมาะกับทริปขึ้นรถไปเที่ยว งานเลี้ยง หรือวงเพื่อนฝูง
 เครื่องเดียวทำหน้าที่เปิดเพลง ส่วนคนอื่นสแกน **QR Code** บนหน้าจอเพื่อค้นหาและขอเพลงจากมือถือของตัวเอง เพลงที่ขอจะเข้าคิวและเล่นตามลำดับ เมื่อคิวหมดระบบเล่นเพลงต่อเนื่องให้เหมือนฟัง YouTube ปกติ หรือเลือกวนซ้ำก็ได้
 
-> ชื่อโปรเจ็ค (โค้ด): **CarQueue** · English summary is at the bottom.
+> ชื่อโปรเจ็ค (โค้ด): **KQPlay** · English summary is at the bottom.
 
 ## ภาพตัวอย่าง
 
@@ -53,8 +53,8 @@
 ## ติดตั้งแบบง่ายบน Windows — 3 ขั้นตอน
 
 1. **ดาวน์โหลดโปรเจ็ค** กด Code → Download ZIP แล้วแตกไฟล์ (หรือ `git clone`)
-2. **ดับเบิลคลิก `install.cmd`** ระบบจะติดตั้ง Node.js (ถ้ายังไม่มี) ติดตั้งไลบรารี และสร้างช็อตคัต **CarQueue** บน Desktop และ Start Menu
-3. **ดับเบิลคลิกช็อตคัต CarQueue** (หรือ `start.cmd`) เบราว์เซอร์จะเปิดหน้าเครื่องเล่น กด **เริ่มเปิดเพลง** หนึ่งครั้ง
+2. **ดับเบิลคลิก `install.cmd`** ระบบจะติดตั้ง Node.js (ถ้ายังไม่มี) ติดตั้งไลบรารี และสร้างช็อตคัต **KQPlay** บน Desktop และ Start Menu
+3. **ดับเบิลคลิกช็อตคัต KQPlay** (หรือ `start.cmd`) เบราว์เซอร์จะเปิดหน้าเครื่องเล่น กด **เริ่มเปิดเพลง** หนึ่งครั้ง
 
 จากนั้นให้เพื่อนๆ สแกน QR Code บนหน้าจอเพื่อขอเพลงได้เลย
 
@@ -67,8 +67,8 @@
 ## ติดตั้งด้วยคำสั่ง (ทุกระบบปฏิบัติการ)
 
 ```bash
-git clone https://github.com/krisadadev/carqueue.git
-cd carqueue
+git clone https://github.com/krisadadev/KQPlay.git
+cd KQPlay
 npm install
 npm start
 ```
@@ -98,7 +98,7 @@ npm start
 
 ## English summary
 
-**CarQueue** is a shared YouTube song queue. One device plays the music; everyone else scans a QR code and requests songs from their own phone. When the queue ends it autoplays related songs, or repeats. No API key, no accounts. Node.js (Express + WebSocket), responsive UI, English and Thai. Run `npm install && npm start`, open `http://localhost:3000`.
+**KQPlay** is a shared YouTube song queue. One device plays the music; everyone else scans a QR code and requests songs from their own phone. When the queue ends it autoplays related songs, or repeats. No API key, no accounts. Node.js (Express + WebSocket), responsive UI, English and Thai. Run `npm install && npm start`, open `http://localhost:3000`.
 
 ## สัญญาอนุญาต
 

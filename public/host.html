@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b12">
-<title>CarQueue · Host</title>
+<title>ระบบจัดคิวเพลง YouTube · Host</title>
 <link rel="stylesheet" href="/app.css">
 <style>
   .app { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 1.25rem; padding: 1.25rem; min-height: 100%; max-width: 1600px; margin: 0 auto; }
@@ -217,7 +217,7 @@ function render() {
   $('stat').textContent = `${S.guests} ${t('listeners')}`;
   $('dot').classList.add('on');
   $('clear').style.visibility = S.queue.length ? 'visible' : 'hidden';
-  document.title = c ? `▶ ${c.title}` : 'CarQueue · Host';
+  document.title = c ? `▶ ${c.title}` : "ระบบจัดคิวเพลง YouTube · Host";
 
   $('queue').innerHTML = S.queue.length
     ? S.queue.map((q, i) => `

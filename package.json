@@ -1,7 +1,7 @@
 {
   "name": "carqueue",
   "version": "1.0.0",
-  "description": "Scan a QR code, request a YouTube song, and let everyone share one playlist. Perfect for road trips.",
+  "description": "ระบบจัดคิวเพลง YouTube: สแกน QR Code เพื่อขอเพลง เข้าคิวเล่นร่วมกัน และเล่นต่อเนื่องเมื่อคิวหมด / Shared YouTube song queue with QR-code requests",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

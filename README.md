@@ -1,33 +1,56 @@
-# 🎵 CarQueue
+# ระบบจัดคิวเพลง YouTube
 
-> Scan a QR code, request a YouTube song, and let everyone in the car share one playlist.
-> สแกน QR Code → ขอเพลง → เข้าคิวเล่นต่อกันอัตโนมัติ เหมาะกับทริปขึ้นรถไปเที่ยว
+ระบบจัดคิวเพลง YouTube สำหรับเปิดเพลงร่วมกัน เหมาะกับทริปขึ้นรถไปเที่ยว งานเลี้ยง หรือวงเพื่อนฝูง
+เครื่องเดียวทำหน้าที่เปิดเพลง ส่วนคนอื่นสแกน **QR Code** บนหน้าจอเพื่อค้นหาและขอเพลงจากมือถือของตัวเอง เพลงที่ขอจะเข้าคิวและเล่นตามลำดับ เมื่อคิวหมดระบบเล่นเพลงต่อเนื่องให้เหมือนฟัง YouTube ปกติ หรือเลือกวนซ้ำก็ได้
 
-One device (a phone, tablet or laptop connected to the car speakers) runs the **player**.
-Everyone else scans the QR code on its screen and **requests songs from their own phone**. When the queue runs out, CarQueue keeps the music going like normal YouTube autoplay — or repeats, if you prefer.
+> ชื่อโปรเจ็ค (โค้ด): **CarQueue** · English summary is at the bottom.
 
-## Features
+## ฟีเจอร์
 
-- 📱 **QR-code join** — no app, no account, no install for guests
-- 🔎 **Search or paste a link** — search YouTube by name (Thai and any other language) or paste a YouTube URL
-- 📜 **Shared live queue** — updates instantly on every device via WebSocket
-- ♾️ **When the queue ends** — *Autoplay* (related songs), *Repeat all*, *Repeat one*, or *Stop*
-- 🎛️ **Host controls** — play/pause, next, previous, play now, play next, remove, clear (keyboard: `Space`, `←`, `→`)
-- 🙋 **Guest controls** — add songs, remove your own, optional display name
-- 🛡️ **Basic abuse protection** — per-guest limits, rate limiting, duplicate detection, host-only controls
-- 🌗 **Modern responsive UI** — phone, tablet, desktop/TV; English and Thai (auto-detected)
-- 🔑 **No API key needed**
+- 📱 **สแกน QR Code เพื่อขอเพลง** ไม่ต้องติดตั้งแอป ไม่ต้องสมัครสมาชิก
+- 🔎 **ค้นหาเพลงได้ทุกภาษา** (รวมภาษาไทย) หรือวางลิงก์ YouTube ได้เลย
+- 📜 **คิวเพลงร่วมกันแบบเรียลไทม์** ทุกเครื่องเห็นตรงกันทันที
+- ♾️ **เมื่อคิวหมด** เลือกได้: เล่นต่อเนื่องอัตโนมัติ / วนทั้งคิว / วนเพลงเดิม / หยุด
+- 🎛️ **ผู้คุมเครื่องเล่น** เล่น/หยุด ข้าม ย้อนกลับ เล่นเลย เล่นถัดไป ลบ ล้างคิว (คีย์ลัด `Space` `←` `→`)
+- 🙋 **ผู้ขอเพลง** เพิ่มเพลง ลบเพลงของตัวเอง ใส่ชื่อผู้ขอได้
+- 🛡️ **กันการใช้งานผิดปกติ** จำกัดจำนวนเพลงต่อคน กันขอรัวเกินไป กันเพลงซ้ำ ปุ่มควบคุมใช้ได้เฉพาะเครื่องเล่น
+- 🌗 **หน้าตาทันสมัย รองรับทุกอุปกรณ์** มือถือ แท็บเล็ต คอมพิวเตอร์ ทีวี และสลับภาษาไทย/อังกฤษอัตโนมัติ
+- 🔑 **ไม่ต้องใช้ API Key**
 
-## Windows one-click install
+## ไฟล์ในโฟลเดอร์
 
-1. Download/clone this repo.
-2. Double-click **`install.cmd`** — installs Node.js (if missing) and dependencies, and adds a **CarQueue** shortcut to your Desktop and Start Menu.
-3. Double-click the **CarQueue** shortcut (or `start.cmd`) — the server starts and your browser opens the player.
-4. To remove it, double-click **`uninstall.cmd`** — removes the shortcuts and dependencies, and optionally the whole folder. (Node.js is left in place.)
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `server.js` | เซิร์ฟเวอร์ (Express + WebSocket) จัดการคิว ค้นหาเพลง เล่นต่อเนื่อง และสร้าง QR Code |
+| `public/host.html` | หน้าเครื่องเล่น: วิดีโอ, QR Code, คิวเพลง, ปุ่มควบคุม |
+| `public/join.html` | หน้าสำหรับผู้ขอเพลง (ออกแบบสำหรับมือถือ) |
+| `public/common.js` / `public/app.css` | ส่วนที่ใช้ร่วมกัน: ไอคอน ภาษา ธีม เครดิต |
+| `install.cmd` | ตัวติดตั้งสำหรับ Windows (ดับเบิลคลิก) |
+| `start.cmd` | เปิดระบบและเปิดหน้าเครื่องเล่น |
+| `uninstall.cmd` | ตัวลบ ลบช็อตคัตและไลบรารี (เลือกลบโฟลเดอร์ได้) |
+| `scripts/` | สคริปต์ PowerShell ของตัวติดตั้งและตัวลบ |
 
-## Quick start (any OS)
+## ความต้องการของระบบ
 
-Requires [Node.js](https://nodejs.org) 18 or newer.
+- Windows / macOS / Linux ที่ลง [Node.js](https://nodejs.org) 18 ขึ้นไป (ตัวติดตั้งบน Windows ลงให้เองถ้ายังไม่มี)
+- เครื่องเล่นต้องต่ออินเทอร์เน็ต (ดึงวิดีโอจาก YouTube)
+- ผู้ขอเพลงอยู่ใน **Wi-Fi หรือฮอตสปอตเดียวกัน** กับเครื่องเล่น
+
+## ติดตั้งแบบง่ายบน Windows — 3 ขั้นตอน
+
+1. **ดาวน์โหลดโปรเจ็ค** กด Code → Download ZIP แล้วแตกไฟล์ (หรือ `git clone`)
+2. **ดับเบิลคลิก `install.cmd`** ระบบจะติดตั้ง Node.js (ถ้ายังไม่มี) ติดตั้งไลบรารี และสร้างช็อตคัต **CarQueue** บน Desktop และ Start Menu
+3. **ดับเบิลคลิกช็อตคัต CarQueue** (หรือ `start.cmd`) เบราว์เซอร์จะเปิดหน้าเครื่องเล่น กด **เริ่มเปิดเพลง** หนึ่งครั้ง
+
+จากนั้นให้เพื่อนๆ สแกน QR Code บนหน้าจอเพื่อขอเพลงได้เลย
+
+> ถ้ามีหน้าต่าง Windows Firewall ขึ้นมา ให้กดอนุญาตสำหรับเครือข่ายส่วนตัว (Private) ไม่เช่นนั้นมือถือจะเข้าไม่ได้
+
+### ลบออก
+
+ดับเบิลคลิก **`uninstall.cmd`** ระบบจะหยุดเซิร์ฟเวอร์ ลบช็อตคัตและไลบรารี และถามว่าจะลบโฟลเดอร์ทิ้งด้วยไหม (Node.js จะไม่ถูกลบ)
+
+## ติดตั้งด้วยคำสั่ง (ทุกระบบปฏิบัติการ)
 
 ```bash
 git clone https://github.com/krisadadev/carqueue.git
@@ -36,65 +59,33 @@ npm install
 npm start
 ```
 
-1. On the playback device, open **http://localhost:3000** and tap **Start the party**.
-2. Guests on the **same Wi-Fi / phone hotspot** scan the QR code shown there.
-3. Request songs. Enjoy the ride!
+เปิด `http://localhost:3000` บนเครื่องเล่น
 
-> **On the road:** turn on your phone's hotspot, connect the playback laptop/tablet to it, and have friends join the same hotspot. No internet-facing server is required — only the playback device needs internet to stream YouTube.
+## เปิดใช้งานระหว่างเดินทาง
 
-## Configuration
+เปิดฮอตสปอตจากมือถือ ให้เครื่องเล่น (โน้ตบุ๊ก/แท็บเล็ตที่ต่อลำโพงรถ) ต่อฮอตสปอตนั้น แล้วให้เพื่อนต่อฮอตสปอตเดียวกัน ไม่ต้องมีเซิร์ฟเวอร์ภายนอก เครื่องเล่นแค่ต้องมีอินเทอร์เน็ตเพื่อดึงวิดีโอ
 
-| Variable        | Default            | Description |
-|-----------------|--------------------|-------------|
-| `PORT`          | `3000`             | HTTP port |
-| `PUBLIC_URL`    | auto (LAN IP)      | URL encoded in the QR code, e.g. a tunnel `https://my-car.example.com` |
-| `HOST_KEY`      | random per start   | Lets a non-local device open the host page via `/?key=<HOST_KEY>` |
-| `MAX_PER_GUEST` | `10`               | Max queued songs per guest |
+## ตั้งค่าเพิ่มเติม (ตัวแปรสภาพแวดล้อม)
 
-```bash
-PORT=8080 PUBLIC_URL=https://my-car.example.com npm start
-```
+| ตัวแปร | ค่าเริ่มต้น | คำอธิบาย |
+|---|---|---|
+| `PORT` | `3000` | พอร์ตของเซิร์ฟเวอร์ |
+| `PUBLIC_URL` | ตรวจ IP ในวงแลนอัตโนมัติ | ที่อยู่ที่ใส่ใน QR Code เช่น `http://192.168.1.50:3000` |
+| `HOST_KEY` | สุ่มทุกครั้งที่เปิด | ให้เครื่องอื่นเปิดหน้าเครื่องเล่นผ่าน `/?key=<HOST_KEY>` |
+| `MAX_PER_GUEST` | `10` | จำนวนเพลงสูงสุดที่แต่ละคนขอค้างในคิวได้ |
 
-## How it works
+## ข้อจำกัดที่ควรรู้
 
-```
- Guest phones ──HTTP /api/search──▶ ┌──────────────┐ ──▶ YouTube (youtubei.js, no API key)
-      │                              │ Node server  │
-      └────── WebSocket (queue) ────▶│ Express + ws │◀──── WebSocket ──── Host page (YouTube IFrame Player)
-                                     └──────────────┘
-```
+- ระบบค้นหาใช้ [`youtubei.js`](https://github.com/LuanRT/YouTube.js) ซึ่งเข้าถึง YouTube ผ่านช่องทางที่ไม่ใช่ API ทางการ ถ้า YouTube เปลี่ยนรูปแบบข้อมูล อาจต้องรัน `npm update`
+- วิดีโอบางรายการห้ามฝังเล่น ระบบจะข้ามให้อัตโนมัติ
+- เล่นผ่านเครื่องเล่นฝังตัวทางการของ YouTube โปรเจ็คนี้ไม่ได้เกี่ยวข้องกับ YouTube/Google
+- ต้องกดปุ่ม "เริ่มเปิดเพลง" หนึ่งครั้งก่อน เบราว์เซอร์จึงจะอนุญาตให้มีเสียง
+- คิวเก็บในหน่วยความจำ ปิดโปรแกรมแล้วคิวหายไป
 
-- `server.js` — Express + `ws`. Owns the queue/state, search endpoint, autoplay logic and the QR code.
-- `public/host.html` — player screen (YouTube IFrame API), QR code, queue and controls.
-- `public/join.html` — mobile-first guest page: search, add, personal queue.
-- Only the host page (loopback or `HOST_KEY`) may control playback; guests can only add and remove their own songs.
+## English summary
 
-## Notes & limitations
+**CarQueue** is a shared YouTube song queue. One device plays the music; everyone else scans a QR code and requests songs from their own phone. When the queue ends it autoplays related songs, or repeats. No API key, no accounts. Node.js (Express + WebSocket), responsive UI, English and Thai. Run `npm install && npm start`, open `http://localhost:3000`.
 
-- Search uses YouTube's unofficial web interface through [`youtubei.js`](https://github.com/LuanRT/YouTube.js). It may need an `npm update` if YouTube changes its responses.
-- Some videos disallow embedding; CarQueue detects that and skips them automatically.
-- Playback happens through the official YouTube embedded player. This project is not affiliated with YouTube/Google.
-- A browser needs one tap on **Start the party** before it will play sound (autoplay policy).
-- State is in memory — restarting the server clears the queue.
+## สัญญาอนุญาต
 
-## Roadmap ideas
-
-- Vote-to-skip, per-guest rooms, saved playlists
-- Docker image and PWA install
-- Lyrics display
-
-## License
-
-[MIT](LICENSE)
-
----
-
-## 🇹🇭 สำหรับคนไทย
-
-1. ติดตั้ง [Node.js](https://nodejs.org) (เวอร์ชัน 18 ขึ้นไป)
-2. `npm install` แล้ว `npm start`
-3. เปิด `http://localhost:3000` บนเครื่องที่ต่อลำโพงรถ แล้วกด **Start the party / เริ่มเปิดเพลง**
-4. เพื่อนๆ เชื่อม Wi-Fi หรือฮอตสปอตเดียวกัน แล้วสแกน QR Code บนหน้าจอ เพื่อค้นหาและขอเพลง
-5. เมื่อคิวหมด ระบบเล่นเพลงที่เกี่ยวข้องต่อเนื่องให้ (เปลี่ยนเป็นวนซ้ำหรือหยุดได้ที่ปุ่มโหมดบนหน้า Host)
-
-หน้าเว็บจะแสดงภาษาไทยอัตโนมัติถ้าเบราว์เซอร์ตั้งเป็นภาษาไทย (หรือเติม `?lang=th`)
+[MIT License](LICENSE) © 2026 krisadadev

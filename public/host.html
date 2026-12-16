@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b12">
+<title>CarQueue · Host</title>
+<link rel="stylesheet" href="/app.css">
+<style>
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 1.25rem; padding: 1.25rem; min-height: 100%; max-width: 1600px; margin: 0 auto; }
+  .main { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+  .stage { position: relative; aspect-ratio: 16/9; border-radius: var(--r); overflow: hidden; background: #000; border: 1px solid var(--line); }
+  .stage > #player, .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .idle { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--muted); padding: 1rem; background: radial-gradient(circle at 50% 40%, rgba(124,92,255,.25), transparent 60%), var(--bg2); }
+  .idle svg { width: 64px; height: 64px; opacity: .6; }
+  .overlay { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; text-align: center; padding: 1rem; background: rgba(11,11,18,.88); backdrop-filter: blur(10px); }
+  .overlay .btn { font-size: 1.15rem; padding: 1rem 2rem; margin-bottom: .75rem; }
+  .overlay p { color: var(--muted); }
+  .now { padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: .8rem; }
+  .now h1 { font-size: clamp(1.1rem, 2.2vw, 1.6rem); line-height: 1.25; }
+  .now .sub { color: var(--muted); }
+  .bar { height: 6px; border-radius: 99px; background: var(--card-hi); overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--grad); transition: width .4s linear; }
+  .controls { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+  .controls .grow { flex: 1; }
+  .btn.play { width: 56px; height: 56px; background: var(--grad); border: 0; }
+  .btn.mode { font-size: .9rem; }
+  .side { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+  .qr { padding: 1.1rem; text-align: center; }
+  .qr .code { background: #fff; border-radius: 14px; padding: 8px; width: min(260px, 100%); margin: .75rem auto; aspect-ratio: 1; }
+  .qr .code svg { width: 100%; height: 100%; display: block; }
+  .qr h2 { font-size: 1.05rem; }
+  .qr .url { color: var(--muted); font-size: .8rem; word-break: break-all; }
+  .qr .stat { display: flex; justify-content: center; gap: .5rem; align-items: center; color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  .qcard { padding: .75rem; display: flex; flex-direction: column; min-height: 0; flex: 1; }
+  .qhead { display: flex; justify-content: space-between; align-items: center; padding: .25rem .5rem .6rem; }
+  .qhead h2 { font-size: 1.05rem; }
+  .qlist { overflow: auto; max-height: 52vh; display: flex; flex-direction: column; }
+  .track { position: relative; }
+  .track .acts { display: flex; gap: .2rem; }
+  @media (hover: hover) {
+    .track .acts { display: none; position: absolute; right: .4rem; top: 50%; transform: translateY(-50%); background: #1d1d2b; border: 1px solid var(--line); border-radius: 99px; padding: 3px; }
+    .track:hover .acts, .track:focus-within .acts { display: flex; }
+  }
+  .track .acts .btn { width: 34px; height: 34px; }
+  .track .n { width: 1.2rem; text-align: center; color: var(--muted); font-size: .85rem; flex: none; }
+
+  @media (max-width: 1000px) {
+    .app { grid-template-columns: 1fr; padding: .75rem; }
+    .qlist { max-height: none; }
+    .qr { display: grid; grid-template-columns: auto 1fr; gap: 1rem; text-align: left; align-items: center; }
+    .qr .code { margin: 0; width: 160px; }
+  }
+  @media (max-width: 520px) {
+    .qr { grid-template-columns: 1fr; text-align: center; }
+    .qr .code { margin: .5rem auto; }
+    .track img { width: 72px; }
+    .controls .mode span { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="main">
+    <div class="stage">
+      <div id="player"></div>
+      <div class="idle" id="idle"><div><div id="idleIcon"></div><p id="idleText"></p></div></div>
+      <div class="overlay" id="overlay"><div>
+        <button class="btn primary" id="startBtn"></button>
+        <p id="startHint"></p>
+      </div></div>
+    </div>
+
+    <div class="card now">
+      <div>
+        <div class="sub" id="nowLabel"></div>
+        <h1 id="nowTitle"></h1>
+        <div class="sub" id="nowSub"></div>
+      </div>
+      <div class="bar"><i id="prog"></i></div>
+      <div class="controls">
+        <button class="btn icon" id="prev" aria-label="Previous"></button>
+        <button class="btn icon play" id="toggle" aria-label="Play / pause"></button>
+        <button class="btn icon" id="next" aria-label="Next"></button>
+        <span class="grow"></span>
+        <button class="btn mode" id="mode"></button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="card qr">
+      <div>
+        <h2 id="scanTitle"></h2>
+        <div class="stat"><span class="dot" id="dot"></span><span id="stat"></span></div>
+      </div>
+      <div>
+        <div class="code" id="qr"></div>
+        <div class="url" id="joinUrl"></div>
+      </div>
+    </div>
+    <div class="card qcard">
+      <div class="qhead"><h2 id="upNext"></h2><button class="btn danger" id="clear"></button></div>
+      <div class="qlist" id="queue"></div>
+    </div>
+  </aside>
+</div>
+
+<script type="module">
+import { icon, esc, t, toast, connect } from '/common.js';
+
+const $ = (id) => document.getElementById(id);
+const MODES = ['autoplay', 'repeat-all', 'repeat-one', 'off'];
+const MODE_ICON = { autoplay: 'wave', 'repeat-all': 'loop', 'repeat-one': 'loop1', off: 'stop' };
+let S = null, player = null, ready = false, started = false, lastSeq = -1, loadedUid = null;
+
+/* ---------- static text ---------- */
+$('startBtn').innerHTML = icon('play') + t('start');
+$('startHint').textContent = t('startHint');
+$('idleIcon').innerHTML = icon('wave');
+$('idleText').textContent = t('nothing');
+$('nowLabel').textContent = t('nowPlaying');
+$('scanTitle').textContent = t('scan');
+$('upNext').textContent = t('upNext');
+$('clear').innerHTML = icon('trash') + t('clear');
+$('prev').innerHTML = icon('prev');
+$('next').innerHTML = icon('next');
+
+/* ---------- QR ---------- */
+fetch('/api/info').then((r) => r.json()).then(({ url, qr }) => { $('qr').innerHTML = qr; $('joinUrl').textContent = url.replace(/^https?:\/\//, ''); });
+
+/* ---------- websocket ---------- */
+const ws = connect({
+  role: 'host',
+  onStatus: (ok) => { $('dot').classList.toggle('on', ok); if (!ok) $('stat').textContent = t('offline'); },
+  onState: (s) => { S = s; render(); sync(); },
+  onMessage: (m) => { if (m.t === 'error' && m.code) toast(t(m.code)); },
+});
+
+/* ---------- YouTube player ---------- */
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player('player', {
+    width: '100%', height: '100%',
+    playerVars: { playsinline: 1, rel: 0, modestbranding: 1, autoplay: 1, origin: location.origin },
+    events: {
+      onReady: () => { ready = true; sync(); },
+      onStateChange: (e) => {
+        const st = e.data;
+        if (st === YT.PlayerState.ENDED && S?.current) ws.send({ t: 'ended', uid: S.current.uid });
+        else if (st === YT.PlayerState.PLAYING) ws.send({ t: 'playing', value: true });
+        else if (st === YT.PlayerState.PAUSED) ws.send({ t: 'playing', value: false });
+      },
+      onError: () => { toast(t('skipErr')); if (S?.current) ws.send({ t: 'error', uid: S.current.uid }); },
+    },
+  });
+};
+const tag = document.createElement('script');
+tag.src = 'https://www.youtube.com/iframe_api';
+document.head.append(tag);
+
+function sync() {
+  if (!S || !ready || !started) return;
+  const cur = S.current;
+  if (cur && (cur.uid !== loadedUid || S.seq !== lastSeq)) {
+    if (cur.uid !== loadedUid) player.loadVideoById(cur.id);
+    loadedUid = cur.uid; lastSeq = S.seq;
+  } else if (!cur && loadedUid) {
+    player.stopVideo(); loadedUid = null;
+  } else if (cur) {
+    const ps = player.getPlayerState();
+    if (S.playing && ps === YT.PlayerState.PAUSED) player.playVideo();
+    if (!S.playing && ps === YT.PlayerState.PLAYING) player.pauseVideo();
+  }
+}
+
+$('startBtn').onclick = () => {
+  started = true;
+  $('overlay').remove();
+  navigator.wakeLock?.request('screen').catch(() => {});
+  sync();
+};
+document.addEventListener('visibilitychange', () => { if (!document.hidden && started) navigator.wakeLock?.request('screen').catch(() => {}); });
+
+/* ---------- controls ---------- */
+$('toggle').onclick = () => {
+  if (!player || !S?.current) return;
+  player.getPlayerState() === YT.PlayerState.PLAYING ? player.pauseVideo() : player.playVideo();
+};
+$('next').onclick = () => ws.send({ t: 'next' });
+$('prev').onclick = () => {
+  if (player && player.getCurrentTime() > 5) player.seekTo(0, true);
+  else ws.send({ t: 'prev' });
+};
+$('mode').onclick = () => ws.send({ t: 'mode', value: MODES[(MODES.indexOf(S.mode) + 1) % MODES.length] });
+$('clear').onclick = () => ws.send({ t: 'clear' });
+$('queue').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const uid = b.closest('.track').dataset.uid;
+  ws.send({ t: b.dataset.act, uid });
+});
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space') { e.preventDefault(); $('toggle').click(); }
+  if (e.code === 'ArrowRight') $('next').click();
+  if (e.code === 'ArrowLeft') $('prev').click();
+});
+
+/* ---------- render ---------- */
+function render() {
+  const c = S.current;
+  $('idle').style.display = c ? 'none' : 'grid';
+  $('nowTitle').textContent = c ? c.title : t('nothing');
+  $('nowSub').innerHTML = c ? esc(c.channel) + (c.auto ? `<span class="badge">${t('autoNote')}</span>` : '') : '';
+  $('toggle').innerHTML = icon(S.playing ? 'pause' : 'play');
+  $('mode').innerHTML = icon(MODE_ICON[S.mode]) + `<span>${t(S.mode)}</span>`;
+  $('mode').title = t(S.mode);
+  $('stat').textContent = `${S.guests} ${t('listeners')}`;
+  $('dot').classList.add('on');
+  $('clear').style.visibility = S.queue.length ? 'visible' : 'hidden';
+  document.title = c ? `▶ ${c.title}` : 'CarQueue · Host';
+
+  $('queue').innerHTML = S.queue.length
+    ? S.queue.map((q, i) => `
+      <div class="track" data-uid="${esc(q.uid)}">
+        <span class="n">${i + 1}</span>
+        <img src="${esc(q.thumb)}" alt="" loading="lazy">
+        <div class="meta"><div class="t">${esc(q.title)}</div>
+          <div class="s">${esc(q.duration)} · ${esc(q.channel)}${q.byName ? ' · ' + esc(q.byName) : ''}</div></div>
+        <div class="acts">
+          <button class="btn icon" data-act="playNow" title="${t('playNow')}" aria-label="${t('playNow')}">${icon('play')}</button>
+          <button class="btn icon" data-act="playNext" title="${t('playNext')}" aria-label="${t('playNext')}">${icon('top')}</button>
+          <button class="btn icon" data-act="remove" title="${t('remove')}" aria-label="${t('remove')}">${icon('close')}</button>
+        </div>
+      </div>`).join('')
+    : `<div class="empty">${t('empty')}</div>`;
+}
+
+setInterval(() => {
+  if (!player || !ready || !started || !S?.current) { $('prog').style.width = '0'; return; }
+  const d = player.getDuration?.() || 0;
+  $('prog').style.width = d ? (player.getCurrentTime() / d) * 100 + '%' : '0';
+}, 500);
+</script>
+</body>
+</html>

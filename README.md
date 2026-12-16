@@ -18,7 +18,14 @@ Everyone else scans the QR code on its screen and **requests songs from their ow
 - 🌗 **Modern responsive UI** — phone, tablet, desktop/TV; English and Thai (auto-detected)
 - 🔑 **No API key needed**
 
-## Quick start
+## Windows one-click install
+
+1. Download/clone this repo.
+2. Double-click **`install.cmd`** — installs Node.js (if missing) and dependencies, and adds a **CarQueue** shortcut to your Desktop and Start Menu.
+3. Double-click the **CarQueue** shortcut (or `start.cmd`) — the server starts and your browser opens the player.
+4. To remove it, double-click **`uninstall.cmd`** — removes the shortcuts and dependencies, and optionally the whole folder. (Node.js is left in place.)
+
+## Quick start (any OS)
 
 Requires [Node.js](https://nodejs.org) 18 or newer.
 

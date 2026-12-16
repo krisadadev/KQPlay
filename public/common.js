@@ -23,7 +23,7 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 
 const STR = {
   en: {
-    scan: 'Scan to request a song', nowPlaying: 'Now playing', upNext: 'Up next', empty: 'The queue is empty — scan the QR code and add a song!',
+    scan: 'Scan to request a song', clearSearch: 'Clear search', nowPlaying: 'Now playing', upNext: 'Up next', empty: 'The queue is empty — scan the QR code and add a song!',
     autoplay: 'Autoplay', 'repeat-all': 'Repeat all', 'repeat-one': 'Repeat one', off: 'Stop at end',
     start: 'Start the party', startHint: 'Tap once so the browser allows sound.', guests: 'guests', clear: 'Clear queue',
     playNow: 'Play now', playNext: 'Play next', remove: 'Remove', nothing: 'Nothing playing yet',
@@ -34,7 +34,7 @@ const STR = {
     tipTitle: 'Tip', skipErr: 'This video cannot be embedded — skipping.',
   },
   th: {
-    scan: 'สแกนเพื่อขอเพลง', nowPlaying: 'กำลังเล่น', upNext: 'คิวถัดไป', empty: 'ยังไม่มีเพลงในคิว — สแกน QR Code แล้วขอเพลงได้เลย!',
+    scan: 'สแกนเพื่อขอเพลง', clearSearch: 'ล้างการค้นหา', nowPlaying: 'กำลังเล่น', upNext: 'คิวถัดไป', empty: 'ยังไม่มีเพลงในคิว — สแกน QR Code แล้วขอเพลงได้เลย!',
     autoplay: 'เล่นต่อเนื่องอัตโนมัติ', 'repeat-all': 'วนทั้งคิว', 'repeat-one': 'วนเพลงเดิม', off: 'หยุดเมื่อคิวหมด',
     start: 'เริ่มเปิดเพลง', startHint: 'แตะหนึ่งครั้งเพื่อให้เบราว์เซอร์อนุญาตเสียง', guests: 'คน', clear: 'ล้างคิว',
     playNow: 'เล่นเลย', playNext: 'เล่นถัดไป', remove: 'ลบ', nothing: 'ยังไม่มีเพลงที่เล่น',

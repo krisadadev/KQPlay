@@ -19,6 +19,9 @@
   .field { flex: 1; display: flex; align-items: center; gap: .6rem; padding: 0 1rem; border-radius: 999px; background: var(--card-hi); border: 1px solid var(--line); }
   .field:focus-within { border-color: var(--a1); box-shadow: 0 0 0 3px rgba(124,92,255,.25); }
   .field input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; height: 48px; font-size: 1rem; }
+  .field input::-webkit-search-cancel-button, .field input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+  .field .clear { width: 30px; height: 30px; margin-right: -.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--card-hi); color: var(--muted); flex: none; }
+  .field .clear:hover { color: var(--text); }
   .field input::placeholder { color: var(--muted); }
   .tabs { display: flex; gap: .4rem; margin-top: .75rem; }
   .tab { flex: 1; padding: .55rem; border-radius: 999px; font-weight: 600; color: var(--muted); }
@@ -44,6 +47,7 @@
       <label class="field">
         <span id="sIcon"></span>
         <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="button" class="clear" id="clear" hidden></button>
       </label>
     </form>
     <div class="tabs" role="tablist">
@@ -64,6 +68,8 @@ let S = null, me = null, results = [], tab = 'search';
 
 $('sIcon').innerHTML = icon('search');
 $('q').placeholder = t('searchPh');
+$('clear').innerHTML = icon('close');
+$('clear').setAttribute('aria-label', t('clearSearch'));
 $('tSearch').innerHTML = icon('search') + ' ' + (document.documentElement.lang === 'th' ? 'ค้นหา' : 'Search');
 renderTabs();
 $('results').innerHTML = `<div class="empty">${t('trending')}</div>`;
@@ -80,6 +86,17 @@ const ws = connect({
 });
 
 /* ---------- search ---------- */
+const syncClear = () => { $('clear').hidden = !$('q').value; };
+$('q').addEventListener('input', syncClear);
+$('clear').addEventListener('click', () => {
+  ctl?.abort();
+  $('q').value = '';
+  syncClear();
+  results = [];
+  setTab('search');
+  $('results').innerHTML = `<div class="empty">${t('trending')}</div>`;
+  $('q').focus();
+});
 let ctl;
 $('form').addEventListener('submit', async (e) => {
   e.preventDefault();

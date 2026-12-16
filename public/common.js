@@ -61,7 +61,10 @@ export function toast(msg) {
 
 export function connect({ role, onState, onMessage, onStatus }) {
   let ws, retry = 0, closed = false;
-  const cid = localStorage.cid || (localStorage.cid = crypto.randomUUID());
+  // crypto.randomUUID() only exists on HTTPS/localhost; guests open plain http://<LAN-IP>, so build the id ourselves.
+  const rand = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
+  let cid;
+  try { cid = localStorage.cid || (localStorage.cid = rand()); } catch { cid = rand(); }
   const key = new URLSearchParams(location.search).get('key') || '';
   const api = {
     send: (m) => ws?.readyState === 1 && ws.send(JSON.stringify(m)),
